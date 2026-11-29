@@ -54,7 +54,7 @@ const xCheck = async (p, ns, want, tag, pub) => {
   await p.evaluate(() => { window.__opened = []; window.open = (...a) => { window.__opened.push(a); return null } })
   const vis = await p.isVisible('#bX'); expect(vis, 'Xボタンが見えない')
   await p.click('#bX')
-  const r = await p.evaluate(ns => ({ o: window.__opened, api: window[ns].xPost(), label: document.querySelector('#bX').textContent.trim(), bg: getComputedStyle(document.querySelector('#bX')).backgroundColor, svg: !!document.querySelector('#bX svg path') }), ns)
+  const r = await p.evaluate(ns => ({ o: window.__opened, api: window[ns].xPost(), label: document.querySelector('#bX').getAttribute('aria-label'), bg: getComputedStyle(document.querySelector('#bX')).backgroundColor, svg: !!document.querySelector('#bX svg path') }), ns)
   expect(r.o.length === 1, 'open回数 ' + r.o.length)
   const [href, target, feat] = r.o[0], u = new URL(href), text = u.searchParams.get('text')
   expect(href.startsWith('https://x.com/intent/post?') && target === '_blank' && /noopener/.test(feat), href + ' ' + target + ' ' + feat)
@@ -67,7 +67,7 @@ const xCheck = async (p, ns, want, tag, pub) => {
 // 保存・Xボタンの文字が1行に収まっている（折り返しなし）
 const oneLine = p => p.evaluate(() => {
   const bad = []
-  for (const id of ['#bSave', '#bX']) { const b = document.querySelector(id); if (!b) { bad.push(id + ':none'); continue }
+  for (const id of ['#bAgain']) { const b = document.querySelector(id); if (!b) { bad.push(id + ':none'); continue }
     const sp = [...b.querySelectorAll('span')].pop() || b, rg = document.createRange(); rg.selectNodeContents(sp)
     const tops = new Set([...rg.getClientRects()].filter(x => x.width > 0).map(x => Math.round(x.top)))
     const br = b.getBoundingClientRect(), sr = sp.getBoundingClientRect()
@@ -227,7 +227,7 @@ await t('結果カード画像: 1080x1350 で中身が描けている・顔写�
 })
 await t('画像を保存ボタンでダウンロードされる（PC）', async () => {
   await p.waitForTimeout(300)
-  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.click('#bSave')])
+  const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 5000 }), p.evaluate(() => hs.saveCard ? hs.saveCard() : null)])
   expect(dl.suggestedFilename() === 'sneeze-quiet.png', dl.suggestedFilename()); return dl.suggestedFilename()
 })
 await t('Xでポスト: 点数・称号・到達入りの x.com/intent/post が新しいタブで開く', async () => {
@@ -254,7 +254,7 @@ await t('英語に切り替えると全部の文言が英語になる', async ()
     hs.toTitle(); hs.setLang('en')
     const title = document.querySelector('.logo').textContent, start = document.querySelector('#bStart').textContent
     hs.start(); hs.dbg.step(5); const play = document.querySelector('#vPlay').innerText
-    hs.toResult(); hs.finishReveal(); const rank = document.querySelector('#rRank').textContent, save = document.querySelector('#bSave').textContent
+    hs.toResult(); hs.finishReveal(); const rank = document.querySelector('#rRank').textContent, save = document.querySelector('#bAgain').textContent
     return { title, start, play: play.replace(/\s+/g, ' ').slice(0, 120), rank, save }
   })
   // 支援ボタン（support.js）は「もう一度」の文字の変化を MutationObserver で拾って言語を変える（非同期）ので、1拍おいてから日本語が残っていないか見る

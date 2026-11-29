@@ -161,7 +161,9 @@ html[lang=ja] #rReach,html[lang=ja] .logo .main,html[lang=ja] .logo .main b,html
 .reveal{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .reveal.on{opacity:1;transform:none}
 .res .row .btn{min-height:50px;font-size:16px;padding:0 10px;white-space:nowrap}
-#rBtns1 #bAgain{flex:1.7}#rBtns1 #bTitle{min-height:0}
+#rBtns1 #bAgain{flex:1}#rBtns1 #bX{flex:0 0 54px;width:54px;min-height:54px;padding:0}
+.homeIcon{position:fixed;top:max(10px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:40;width:44px;height:40px;border-radius:12px;border:2px solid rgba(255,248,236,.5);background:rgba(27,22,32,.7);color:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.homeIcon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .btn.xpost{background:#000;color:#fff}
 .btn svg.xlogo{fill:currentColor;stroke:none;width:20px;height:20px}
 
@@ -285,10 +287,10 @@ html[lang=ja] #rReach,html[lang=ja] .logo .main,html[lang=ja] .logo .main b,html
     </div>
     <div class="resSide">
       <div class="mc reveal" id="rMc"><svg class="face" viewBox="0 0 48 48" data-face="mc"></svg><div class="bubble"><small data-t="mcName"></small><span id="rCmt"></span></div></div>
-      <div class="row reveal" id="rBtns1"><button class="btn red" id="bAgain" type="button" data-t="again"></button><button class="btn ghost" id="bTitle" type="button" data-t="toTitle"></button></div>
-      <div class="row reveal" id="rBtns2"><button class="btn yel" id="bSave" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg><span data-t="save"></span></button><button class="btn xpost" id="bX" type="button"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span data-t="xPost"></span></button></div>
+      <div class="row reveal" id="rBtns1"><button class="btn red" id="bAgain" type="button" data-t="again"></button><button class="btn xpost" id="bX" type="button" aria-label="Xでポスト"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z"/></svg></button></div>
     </div>
   </div>
+  <button id="bTitle" class="homeIcon" type="button" aria-label="タイトルへ"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
 </main>
 
 <script>
@@ -314,8 +316,8 @@ html[lang=ja] #rReach,html[lang=ja] .logo .main,html[lang=ja] .logo .main b,html
   },6000);
 })();
 </script>
-<script src="data.js?v=8"></script>
-<script type="module" src="game.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script type="module" src="game.js?v=9"></script>
 <script src="support.js?v=7" data-ja="ティッシュ" data-en="tissues"></script>
 </body>
 </html>

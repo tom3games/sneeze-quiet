@@ -714,6 +714,7 @@ const SNZ_ICON = [
 
 function applyLang() {
   const T = TT(), L = S.lang; document.documentElement.lang = L
+  $('#bX').setAttribute('aria-label', T.xPost); $('#bTitle').setAttribute('aria-label', T.toTitle)
   for (const el of document.querySelectorAll('[data-t]')) { const v = T[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v }
   for (const el of document.querySelectorAll('[data-face]')) el.innerHTML = MC_FACE
   $('#langTxt').textContent = L === 'ja' ? 'EN' : 'JP'
@@ -968,7 +969,7 @@ function updateReveal(dt) {
   const step = (n, at, fn) => { if (S.revealStep < n && t >= at) { S.revealStep = n; fn() } }
   step(1, 2.6, () => { $('#rStamp').classList.add('on'); $('#rRank').classList.add('on'); Snd.sfx('stamp'); Snd.sfx(good ? 'fanfare' : 'wahwah'); Snd.setTrack(good ? 'happy' : 'sad'); S.shake = 0.03 })
   step(2, 3.2, () => { $('#rDb').classList.add('on'); Snd.sfx('boom') })
-  step(3, 3.7, () => { for (const id of ['#rMc', '#rBtns1', '#rBtns2']) $(id).classList.add('on') })
+  step(3, 3.7, () => { for (const id of ['#rMc', '#rBtns1']) $(id).classList.add('on') })
 }
 function finishReveal() { if (S.mode !== 'result') return; S.resT = Math.max(S.resT, 4.2); updateReveal(0) }
 
@@ -1220,7 +1221,6 @@ $('#bStart').onclick = () => { Snd.init(); Snd.sfx('tap'); startRun() }
 $('#bHow').onclick = () => { Snd.init(); Snd.sfx('tap'); S.mode = 'how'; show('vHow') }
 $('#bHowBack').onclick = () => { Snd.sfx('tap'); S.mode = 'title'; show('vTitle') }
 $('#bAgain').onclick = () => { Snd.sfx('tap'); startRun() }
-$('#bSave').onclick = () => saveCard()
 $('#bX').onclick = () => openX()
 $('#bTitle').onclick = () => toTitle()
 $('#vResult').addEventListener('pointerdown', e => { if (!e.target.closest('button')) finishReveal() })
@@ -1244,7 +1244,7 @@ loadFonts('!?お静かに静試験中私語厳禁QUIET PLEASE Silence EXAM IN PR
 
 window.hs = {
   S, D, Snd, STG, P, camera, renderer,
-  start: startRun, sneeze, toResult, finishReveal, toTitle, drawCard, xPost, openX, enterLeg, dAt, needOf,
+  start: startRun, sneeze, toResult, finishReveal, toTitle, drawCard, saveCard, xPost, openX, enterLeg, dAt, needOf,
   level: () => S.level,
   cardDataURL: cardURL,
   setLang(l) { S.lang = l; applyLang() },
