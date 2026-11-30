@@ -714,7 +714,7 @@ const SNZ_ICON = [
 
 function applyLang() {
   const T = TT(), L = S.lang; document.documentElement.lang = L
-  $('#bX').setAttribute('aria-label', T.xPost); $('#bTitle').setAttribute('aria-label', T.toTitle)
+  $('#bX').setAttribute('aria-label', T.xPost)
   for (const el of document.querySelectorAll('[data-t]')) { const v = T[el.dataset.t]; if (typeof v === 'string') el.innerHTML = v }
   for (const el of document.querySelectorAll('[data-face]')) el.innerHTML = MC_FACE
   $('#langTxt').textContent = L === 'ja' ? 'EN' : 'JP'
@@ -1222,7 +1222,6 @@ $('#bHow').onclick = () => { Snd.init(); Snd.sfx('tap'); S.mode = 'how'; show('v
 $('#bHowBack').onclick = () => { Snd.sfx('tap'); S.mode = 'title'; show('vTitle') }
 $('#bAgain').onclick = () => { Snd.sfx('tap'); startRun() }
 $('#bX').onclick = () => openX()
-$('#bTitle').onclick = () => toTitle()
 $('#vResult').addEventListener('pointerdown', e => { if (!e.target.closest('button')) finishReveal() })
 $('#bLang').onclick = () => { S.lang = S.lang === 'ja' ? 'en' : 'ja'; store.set('hs.lang', S.lang); applyLang(); Snd.sfx('tap') }
 $('#bMute').onclick = () => { Snd.init(); Snd.setMute(!Snd.muted); syncMute() }
